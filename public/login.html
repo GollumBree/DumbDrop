@@ -83,7 +83,7 @@
                 const input = document.createElement('input');
                 input.type = 'password';
                 input.className = 'pin-digit';
-                input.maxLength = 1;
+                input.maxLength = length-i;
                 input.pattern = '[0-9]';
                 input.inputMode = 'numeric';
                 input.autocomplete = 'off';
@@ -102,6 +102,16 @@
             // Only allow numbers
             if (!/^\d*$/.test(value)) {
                 input.value = '';
+                return;
+            }
+
+            if (value.length > 1)
+            {
+                value.forEach(digit => {
+                    handlePinInput(e, index);
+                    index += 1;
+                    e.target = inputs[index];
+                });
                 return;
             }
 
